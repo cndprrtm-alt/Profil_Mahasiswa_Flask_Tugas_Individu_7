@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Kontak - Profil Mahasiswa{% endblock %}
+{% block content %}
+<section class="py-5"><div class="container"><div class="row justify-content-center"><div class="col-lg-8">
+  <div class="text-center mb-4"><p class="text-primary fw-semibold mb-1">HUBUNGI KAMI</p><h1 class="fw-bold">Form Kontak</h1><p class="text-muted">Silakan isi form berikut untuk mengirim pesan.</p></div>
+  <div class="card border-0 shadow-lg"><div class="card-body p-4 p-md-5"><form method="POST" novalidate>
+    {{ form.hidden_tag() }}
+    {% for field in [form.nama, form.email, form.subjek, form.pesan] %}<div class="mb-3">{{ field.label(class="form-label fw-semibold") }}
+      {% if field.name == "pesan" %}{{ field(class="form-control", rows="5", placeholder="Tulis pesan minimal 10 karakter") }}{% else %}{{ field(class="form-control", placeholder=field.label.text) }}{% endif %}
+      {% for error in field.errors %}<div class="text-danger small mt-1">{{ error }}</div>{% endfor %}
+    </div>{% endfor %}{{ form.submit(class="btn btn-primary px-4") }}
+  </form></div></div>
+</div></div></div></section>
+{% endblock %}

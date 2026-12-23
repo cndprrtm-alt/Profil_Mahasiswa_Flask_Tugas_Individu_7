@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Profil Mahasiswa - {{ mahasiswa.nama }}{% endblock %}
+{% block content %}
+<section class="hero-section py-5" id="profil">
+  <div class="container"><div class="row align-items-center">
+    <div class="col-md-4 text-center mb-4 mb-md-0"><img src="{{ url_for('static', filename='img/cindu14.jpeg') }}" class="img-fluid rounded-circle shadow profile-photo" alt="Foto {{ mahasiswa.nama }}"></div>
+    <div class="col-md-8">
+      <h1 class="fw-bold text-primary">{{ mahasiswa.nama }}</h1>
+      <p class="fs-5">Mahasiswa {{ mahasiswa.program_studi }}</p>
+      <div class="row mt-4">
+        {% for label, value in [('NIM', mahasiswa.nim), ('Semester', mahasiswa.semester), ('Total SKS', mahasiswa.total_sks)] %}
+        <div class="col-sm-4 mb-3"><div class="card shadow border-0 h-100"><div class="card-body text-center"><h5>{{ label }}</h5><h4>{{ value }}</h4></div></div></div>
+        {% endfor %}
+      </div>
+    </div>
+  </div></div>
+</section>
+<section id="nilai" class="py-5"><div class="container">
+  <div class="text-center mb-4"><p class="text-primary fw-semibold mb-1">ACADEMIC RECORD</p><h2 class="fw-bold">Daftar Nilai Mata Kuliah</h2><p class="text-muted">Rekapitulasi nilai mata kuliah mahasiswa semester 1 dan 2</p></div>
+  <div class="mb-3"><label for="searchCourse" class="form-label">Cari Mata Kuliah</label><input id="searchCourse" class="form-control form-control-lg" type="search" placeholder="Ketik nama atau kode mata kuliah..."></div>
+  <div class="card border-0 shadow-lg"><div class="table-responsive"><table class="table table-hover align-middle mb-0" id="courseTable">
+    <thead class="table-primary"><tr><th class="text-center">No</th><th>Kode</th><th>Mata Kuliah</th><th class="text-center">Semester</th><th class="text-center">SKS</th><th class="text-center">Nilai</th></tr></thead>
+    <tbody>{% for p in mata_kuliah %}<tr><td class="text-center">{{ loop.index }}</td><td>{{ p.kode }}</td><td>{{ p.nama }}</td><td class="text-center">{{ p.semester }}</td><td class="text-center">{{ p.sks }}</td><td class="text-center"><span class="badge {{ 'bg-success' if p.nilai == 'A' else ('bg-warning text-dark' if p.nilai == 'AB' else 'bg-primary' if p.nilai == 'B' else 'bg-danger') }}">{{ p.nilai }}</span></td></tr>{% endfor %}</tbody>
+    <tfoot class="table-light"><tr><th colspan="4" class="text-end">Total SKS</th><th class="text-center">{{ mahasiswa.total_sks }}</th><th></th></tr></tfoot>
+  </table></div></div>
+</div></section>
+<section id="ipk" class="py-5"><div class="container"><div class="text-center mb-4"><p class="text-primary fw-semibold mb-1">ACADEMIC PERFORMANCE</p><h2 class="fw-bold">Indeks Prestasi Kumulatif</h2><p class="text-muted">Ringkasan pencapaian akademik mahasiswa</p></div>
+  <div class="row justify-content-center"><div class="col-md-5 mb-4"><div class="card border-0 shadow-lg h-100"><div class="card-body text-center p-5"><div class="display-1 mb-3">🎓</div><h5 class="text-muted">IPK Saat Ini</h5><h1 class="display-3 fw-bold text-primary">{{ '%.2f'|format(mahasiswa.ipk) }}</h1><p class="text-muted mb-0">Berdasarkan {{ mahasiswa.total_sks }} SKS</p></div></div></div>
+  <div class="col-md-5 mb-4"><div class="card border-0 shadow-lg h-100"><div class="card-body p-4"><h5 class="fw-bold mb-4">Ringkasan Akademik</h5><div class="d-flex justify-content-between mb-2"><span>Total SKS</span><strong>{{ mahasiswa.total_sks }} SKS</strong></div><div class="progress mb-4" style="height:10px"><div class="progress-bar bg-primary" style="width:76%"></div></div><div class="d-flex justify-content-between mb-2"><span>IPK</span><strong>{{ '%.2f'|format(mahasiswa.ipk) }} / 4.00</strong></div><div class="progress" style="height:10px"><div class="progress-bar bg-success" style="width:82%"></div></div></div></div></div></div>
+</div></section>
+{% endblock %}

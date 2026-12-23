@@ -1,0 +1,9 @@
+{% extends "admin/base_admin.html" %}
+{% block judul %}Tambah Mata Kuliah{% endblock %}{% block heading %}Tambah Mata Kuliah{% endblock %}
+{% block admin_content %}<div class="row justify-content-center"><div class="col-lg-9"><div class="card border-0 shadow-sm"><div class="card-body p-4 p-md-5">
+  <p class="text-muted">Isi data mata kuliah baru.</p><form method="POST" novalidate>{{ form.hidden_tag() }}
+  {% for field in [form.kode, form.nama, form.semester, form.sks, form.nilai] %}<div class="mb-3">{{ field.label(class="form-label fw-semibold") }}
+    {% if field.name == "nilai" %}{{ field(class="form-select") }}{% else %}{{ field(class="form-control", placeholder=field.label.text) }}{% endif %}
+    {% for error in field.errors %}<div class="text-danger small mt-1">{{ error }}</div>{% endfor %}
+  </div>{% endfor %}<div class="d-flex gap-2">{{ form.submit(class="btn btn-primary") }}<a href="{{ url_for('admin_produk') }}" class="btn btn-outline-secondary">Batal</a></div>
+  </form></div></div></div></div>{% endblock %}
